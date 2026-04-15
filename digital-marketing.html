@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing | Nexflow Media</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --nex-blue: #0052D4;
+            --nex-cyan: #00C9FF;
+            --bg-base: #030b17;
+            --text-main: #ffffff; 
+            --text-muted: #b0c4de; 
+            --gradient-primary: linear-gradient(135deg, var(--nex-blue), var(--nex-cyan));
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+        body {
+            background: linear-gradient(-45deg, #030b17, #001636, #00263b, #030b17);
+            background-size: 400% 400%;
+            animation: colorFlow 20s ease infinite; 
+            color: var(--text-main); line-height: 1.8; position: relative; z-index: 1; overflow-x: hidden;
+        }
+
+        @keyframes colorFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        body::before {
+            content: ""; position: fixed; top: -10%; left: -10%; width: 120vw; height: 120vh;
+            background-image: url('logo nexflow.png'); background-repeat: no-repeat; background-position: center;
+            background-size: 55%; opacity: 0.04; z-index: -1; pointer-events: none; 
+            animation: moveWatermark 40s linear infinite alternate;
+        }
+
+        @keyframes moveWatermark {
+            0% { transform: translate(0%, 0%) scale(1) rotate(0deg); }
+            50% { transform: translate(3%, 4%) scale(1.05) rotate(2deg); }
+            100% { transform: translate(-3%, -2%) scale(0.95) rotate(-2deg); }
+        }
+
+        /* Nav & Footer (Sama dengan Index) */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background-color: rgba(3, 11, 23, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-subtle); }
+        .logo-img { height: 48px; display: block; }
+        nav ul { list-style: none; display: flex; gap: 40px; }
+        nav ul li a { text-decoration: none; color: var(--text-main); font-size: 15px; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--nex-cyan); }
+        footer { padding: 80px 8% 40px; text-align: center; border-top: 1px solid var(--border-subtle); background: linear-gradient(to bottom, transparent, rgba(0, 82, 212, 0.05)); margin-top: 50px;}
+        .footer-logo { height: 60px; margin-bottom: 25px; }
+        footer p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Page Layout */
+        .page-header { padding: 180px 8% 80px; text-align: center; }
+        .page-header h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; margin-bottom: 20px; }
+        .text-gradient { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .page-header p { color: var(--text-muted); max-width: 700px; margin: 0 auto; font-size: 1.15rem; }
+
+        .service-details { padding: 40px 8% 100px; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .detail-card { background-color: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--border-subtle); backdrop-filter: blur(10px); transition: 0.3s; }
+        .detail-card:hover { transform: translateY(-5px); border-color: var(--nex-cyan); background-color: rgba(255,255,255,0.05); }
+        .detail-card h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--text-main); }
+        .detail-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .cta-box { text-align: center; padding: 60px; background: linear-gradient(135deg, rgba(0, 82, 212, 0.1), rgba(0, 201, 255, 0.1)); border-radius: 30px; border: 1px solid rgba(0, 201, 255, 0.2); margin: 60px 8%; backdrop-filter: blur(10px); }
+        .btn { padding: 16px 44px; border-radius: 50px; background: var(--gradient-primary); color: white; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 10px 25px rgba(0, 82, 212, 0.3); font-size: 1rem; display: inline-block; margin-top: 20px;}
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0, 201, 255, 0.4); }
+
+        @media (max-width: 768px) { header { padding: 15px 5%; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="logo nexflow.png" alt="Nexflow Logo" class="logo-img"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Data-Driven <span class="text-gradient">Digital Marketing</span></h1>
+        <p>Amplify your brand's voice and reach the right audience. We craft tailored marketing strategies that turn clicks into clients and campaigns into long-term success.</p>
+    </section>
+
+    <section class="service-details">
+        <h2 style="text-align: center; font-size: 2rem;">What We <span class="text-gradient">Deliver</span></h2>
+        <div class="details-grid">
+            <div class="detail-card">
+                <h3>🔍 Search Engine Optimization (SEO)</h3>
+                <p>Improve your website's visibility on Google. We optimize your content and technical structure to rank higher and drive organic, high-quality traffic to your business.</p>
+            </div>
+            <div class="detail-card">
+                <h3>📱 Social Media Management</h3>
+                <p>Build a loyal community around your brand. We manage your profiles, create engaging content calendars, and interact with your audience across all platforms.</p>
+            </div>
+            <div class="detail-card">
+                <h3>🎯 Pay-Per-Click (PPC) Campaigns</h3>
+                <p>Get immediate results with targeted ads. We design and manage highly optimized ad campaigns on Google Ads and Meta (Facebook/Instagram) to maximize your ROI.</p>
+            </div>
+            <div class="detail-card">
+                <h3>✍️ Content Marketing</h3>
+                <p>Tell your brand's story. We create compelling blogs, articles, and copy that educate your audience, build trust, and establish your brand as an industry authority.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-box">
+        <h2 style="font-size: 2rem; margin-bottom: 10px;">Ready to grow your audience?</h2>
+        <p style="color: var(--text-muted);">Let's discuss how our digital marketing strategies can elevate your business.</p>
+        <a href="index.html#contact" class="btn">Get a Free Consultation</a>
+    </div>
+    <footer>
+        <img src="logo nexflow.png" alt="Nexflow Logo" class="footer-logo">
+        <p>Where Ideas Flow Into Impact. <br>&copy; 2026 Nexflow Media.</p>
+    </footer>
+
+</body>
+</html>

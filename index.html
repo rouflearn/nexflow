@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexflow Media | Professional Digital Agency</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            /* Identitas Warna Logo Nexflow */
+            --nex-blue: #0052D4;
+            --nex-cyan: #00C9FF;
+            --bg-base: #030b17; /* Biru sangat gelap sebagai dasar */
+            --text-main: #ffffff; 
+            --text-muted: #b0c4de; 
+            --gradient-primary: linear-gradient(135deg, var(--nex-blue), var(--nex-cyan));
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Animasi Latar Belakang Perubahan Warna --- */
+        body {
+            /* Menggunakan gradient pelbagai rona biru gelap */
+            background: linear-gradient(-45deg, #030b17, #001636, #00263b, #030b17);
+            background-size: 400% 400%;
+            animation: colorFlow 20s ease infinite; /* Pergerakan warna perlahan selama 20 saat */
+            
+            color: var(--text-main);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            overflow-x: hidden;
+        }
+
+        @keyframes colorFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Animasi Watermark Logo Terapung --- */
+        body::before {
+            content: "";
+            position: fixed;
+            /* Melebarkan kawasan watermark agar pergerakan tidak terpotong */
+            top: -10%;
+            left: -10%;
+            width: 120vw;
+            height: 120vh;
+            background-image: url('logo nexflow.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 55%; /* Saiz watermark */
+            opacity: 0.04; /* Sangat transparan agar teks tetap terbaca */
+            z-index: -1;
+            pointer-events: none; /* Mencegah watermark menghalangi klik pada elemen web */
+            
+            /* Animasi bergerak dan berputar perlahan selama 40 saat */
+            animation: moveWatermark 40s linear infinite alternate;
+        }
+
+        @keyframes moveWatermark {
+            0% {
+                transform: translate(0%, 0%) scale(1) rotate(0deg);
+            }
+            50% {
+                transform: translate(3%, 4%) scale(1.05) rotate(2deg);
+            }
+            100% {
+                transform: translate(-3%, -2%) scale(0.95) rotate(-2deg);
+            }
+        }
+
+        /* --- Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(3, 11, 23, 0.7); /* Transparan gelap */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .logo-img {
+            height: 48px;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--nex-cyan);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+            font-size: 1.15rem;
+        }
+
+        .btn {
+            padding: 16px 44px;
+            border-radius: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(0, 82, 212, 0.3);
+            font-size: 1rem;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 201, 255, 0.4);
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 120px 8%;
+            text-align: center;
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--nex-cyan);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 30px;
+            border: 1px solid var(--border-subtle);
+            text-align: left;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            background-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 201, 255, 0.1);
+            border-color: var(--nex-cyan);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            padding: 120px 8%;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-info, .contact-form {
+            background-color: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 30px;
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-details strong {
+            color: var(--nex-cyan);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .contact-details span {
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: var(--nex-cyan);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(0, 201, 255, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 8% 40px;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+            background: linear-gradient(to bottom, transparent, rgba(0, 82, 212, 0.05));
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 25px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            body::before { background-size: 90%; }
+            .contact-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo nexflow.png" alt="Nexflow Logo" class="logo-img">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1><span class="text-gradient">Where Ideas Flow Into Impact</span></h1>
+        <p>Nexflow Media is a forward-thinking digital agency dedicated to creative solutions, visual excellence, and strategic business growth in the modern era.</p>
+        <a href="#contact" class="btn">Start Collaboration</a>
+    </section>
+
+    <section class="services" id="services">
+        <span class="section-tag">Expertise</span>
+        <h2 class="section-title">Our Premium <span class="text-gradient">Services</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon text-gradient">✦</div>
+                <h3>Digital Marketing</h3>
+                <p>Data-driven marketing strategies designed to amplify your brand visibility and convert leads into loyal customers.</p>
+                <a href="digital-marketing.html" style="color: var(--nex-cyan); text-decoration: none; font-weight: 600; margin-top: 15px; display: inline-block;">Explore Service &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon text-gradient">▶</div>
+                <h3>Media Production</h3>
+                <p>High-end visual storytelling, ranging from viral social media content to professional corporate cinematography.</p>
+                <a href="media-production.html" style="color: var(--nex-cyan); text-decoration: none; font-weight: 600; margin-top: 15px; display: inline-block;">Explore Service &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon text-gradient">❖</div>
+                <h3>Web Development</h3>
+                <p>Developing high-performance, responsive websites with intuitive UI/UX design tailored for the best user experience.</p>
+                <a href="web-development.html" style="color: var(--nex-cyan); text-decoration: none; font-weight: 600; margin-top: 15px; display: inline-block;">Explore Service &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Let's <span class="text-gradient">Connect</span></h2>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Ready to scale your business?</h3>
+                <p>Drop us a message or visit our office. We are always open to discussing new projects, creative ideas, or opportunities to collaborate.</p>
+                
+                <ul class="contact-details">
+                    <li>
+                        <strong>Email</strong>
+                        <span>hello@nexflowmedia.com</span>
+                    </li>
+                    <li>
+                        <strong>Phone / WhatsApp</strong>
+                        <span>+62 813-8619-9748</span>
+                    </li>
+                    <li>
+                        <strong>Office</strong>
+                        <span>Rukan Greatwall Blok B 58, Green Lake City, Cipondoh, Tangerang 15146</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="logo nexflow.png" alt="Nexflow Logo" class="footer-logo">
+        <p>Where Ideas Flow Into Impact. <br>&copy; 2026 Nexflow Media.</p>
+    </footer>
+
+</body>
+</html>
